@@ -68,8 +68,8 @@ tata-1mg-business-analytics/
 
 ## How to Run the Project
 1. Install MySQL and open MySQL Workbench.
-2. Run `01_database_setup.sql` to create and populate the database.
-3. Run `02_business_analysis.sql` to execute the analytical queries.
+2. Run `01_database_setup.sql.sql` to create and populate the database.
+3. Run `02_business_analysis.sql.sql` to execute the analytical queries.
 4. Review the query outputs.
 
 **Important:** The database setup script drops and recreates `tata1mg_db`. Run it only in an environment where replacing that database is safe.
