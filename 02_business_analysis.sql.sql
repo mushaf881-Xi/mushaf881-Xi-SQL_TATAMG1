@@ -12,11 +12,14 @@ SELECT sum(order_value) as revenue_oct from  orders where order_status = 'Delive
 and year(order_datetime) = 2026 
 and month(order_datetime) = 10; 
 
-SELECT ROUND(SUM(order_value)/COUNT(order_id),2) AS AOV_Oct from orders
- where YEAR(order_datetime) = 2026 and MONTH(order_datetime) = 10;
+SELECT
+ROUND(AVG(CASE WHEN order_status='Delivered' THEN order_value END),2) 
+from
+orders
+where YEAR(order_datetime) = 2026 and MONTH(order_datetime) = 10;
 
 
-# top 10 cities by toTal orders , percentage share of these cities to total order
+# top 10 cities by total orders , percentage share of these cities to total order
 
 SELECT cities.city_name , COUNT(order_id) as tot_ord ,
 CONCAT (ROUND((count(order_id)/(select count(order_id) from orders))* 100,2) , "%") as "% share"
